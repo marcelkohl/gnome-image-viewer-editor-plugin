@@ -1,0 +1,8 @@
+[Plugin]
+Module=editor
+IAge=2
+Name=Editor
+Description=Lightweight image editing and annotation tools
+Icon=document-edit-symbolic
+Authors=Image Viewer Plugins
+Copyright=Copyright © 2026 Image Viewer Plugins

@@ -1,0 +1,82 @@
+# Image Viewer Plugins — ignore generated and local-only files.
+# Required source, headers, Makefiles, plugin metadata, tests, and docs stay tracked.
+
+# ---------------------------------------------------------------------------
+# Native compilation artifacts
+# ---------------------------------------------------------------------------
+*.o
+*.obj
+*.lo
+*.la
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.d
+*.deps
+*.Plo
+*.Tpo
+*.tmp
+*.swp
+*~
+
+# ---------------------------------------------------------------------------
+# Project build and distribution output
+# ---------------------------------------------------------------------------
+/build/
+/dist/editor/
+/editor/build/
+
+# Do not ignore dist/README.md or other authored files under dist/.
+
+# ---------------------------------------------------------------------------
+# Testing, coverage, profiling, and crash dumps
+# ---------------------------------------------------------------------------
+*.gcda
+*.gcno
+*.gcov
+*.profraw
+*.profdata
+coverage/
+*.log
+vgcore.*
+core.[0-9]*
+core.[0-9]*.*
+*.stackdump
+*.crash
+
+# Note: do not use a bare "core" rule — it would hide editor/src/core/.
+
+# ---------------------------------------------------------------------------
+# Editor / IDE local state
+# ---------------------------------------------------------------------------
+.cursor/
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-project
+*.sublime-workspace
+.session.vim
+.netrwhist
+
+# ---------------------------------------------------------------------------
+# Operating system clutter
+# ---------------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# ---------------------------------------------------------------------------
+# Local environment and private settings
+# ---------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.local
+local.mk

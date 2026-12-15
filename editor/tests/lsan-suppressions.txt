@@ -1,0 +1,8 @@
+# Fontconfig / Pango keep process-wide caches after the first layout.
+# These are third-party allocations, not Editor-owned annotation leaks.
+leak:libfontconfig
+leak:libpangoft2
+leak:FcValueSave
+leak:FcFontSetList
+leak:FcDefaultSubstitute
+leak:FcFontRenderPrepare
