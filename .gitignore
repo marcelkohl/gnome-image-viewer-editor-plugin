@@ -1,5 +1,6 @@
 # Image Viewer Plugins — ignore generated and local-only files.
-# Required source, headers, Makefiles, plugin metadata, tests, and docs stay tracked.
+# Required source, headers, Makefiles, plugin metadata, tests,
+# documentation, and docs/ screenshots stay tracked.
 
 # ---------------------------------------------------------------------------
 # Native compilation artifacts

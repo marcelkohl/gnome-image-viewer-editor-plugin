@@ -4,7 +4,11 @@ Native Eye of GNOME plugin for lightweight image editing and annotation.
 
 Editor registers with libpeas and adds an **Edit Image** toggle to each window header bar. Select, Crop, Line, Rectangle, Ellipse, Pencil, and Text are tools inside this single plugin.
 
-For a short repository overview and install summary, see the [root README](../README.md). Distribution layout notes are in [dist/README.md](../dist/README.md).
+| Document | Purpose |
+| --- | --- |
+| [Root README](../README.md) | Public overview, screenshots, quick start |
+| [INSTALL.md](../INSTALL.md) | End-user installation without compiling |
+| [dist/README.md](../dist/README.md) | Generated distribution folder layout |
 
 ## Features
 
@@ -59,6 +63,7 @@ For a short repository overview and install summary, see the [root README](../RE
 
 ### Shared
 
+- Non-destructive editing session
 - Color palettes with recent colors and a custom color dialog
 - Eyedropper sampling from the composed image (with magnifier preview)
 - Undo and Redo
@@ -67,20 +72,16 @@ For a short repository overview and install summary, see the [root README](../RE
 - Original image protection (no in-place overwrite of the opened file)
 - Persistent preferences in `editor.ini`
 
-## Requirements
+## End-user installation
 
-**Runtime**
+Ordinary users should follow **[INSTALL.md](../INSTALL.md)**.
 
-- Eye of GNOME 45.3 on Ubuntu 24.04 LTS (amd64)
-- GTK 3 and Libpeas 1.x as provided by Eye of GNOME
+Developers building from this tree can install a freshly compiled distribution with:
 
-**Development**
-
-- C compiler and `pkg-config`
-- GTK 3 headers
-- Link against the Eye of GNOME runtime libraries already present on the system
-
-## Installation
+```shell
+make
+make install
+```
 
 Installed layout:
 
@@ -90,29 +91,17 @@ Installed layout:
     libeditor.so
 ```
 
-Respect `XDG_DATA_HOME` when set.
+Respect `XDG_DATA_HOME` when set. Quit Eye of GNOME before installing or uninstalling. Then enable **Editor** under Preferences → Plugins.
 
-From the repository:
-
-```shell
-make
-make install
-```
-
-Or copy a prepared distribution folder:
-
-```shell
-mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/eog/plugins"
-cp -a ../dist/editor "${XDG_DATA_HOME:-$HOME/.local/share}/eog/plugins/"
-```
-
-Then enable **Editor** under Preferences → Plugins and click **Edit Image**.
-
-Disable the plugin in Preferences, quit Eye of GNOME, and run `make uninstall` (or remove the plugin directory) to uninstall.
-
-Ordinary per-user installation does not require administrative privileges.
+`make uninstall` removes only that Editor directory.
 
 ## Building from source
+
+**Development dependencies** (not required to run a prebuilt plugin):
+
+- C compiler and `pkg-config`
+- GTK 3 headers
+- Link against Eye of GNOME runtime libraries already present on the system
 
 From this directory or the repository root:
 
@@ -138,11 +127,19 @@ EOG_EDITOR_RUN_GTK_TESTS=1 make sanitize-test-gtk
 
 `make test` writes fixtures under `build/editor-fixtures/` and does not modify `~/.config`.
 
+After a successful release build:
+
+```text
+../dist/editor/
+    editor.plugin
+    libeditor.so
+```
+
 ## Usage
 
 1. Open an image in Eye of GNOME.
 2. Click **Edit Image**.
-3. Choose a tool. The first click selects the tool. A second click on Line, Rectangle, Ellipse, Pencil, or Text opens properties. Right-click selects the tool and opens properties. Select and Crop have no properties popover.
+3. Choose a tool. The first click selects the tool. A second click on Line, Rectangle, Ellipse, Pencil, or Text opens properties. Right-click selects that tool and opens its properties. Select and Crop have no properties popover.
 4. Edit the image.
 5. Export with **Save As** when you want a file on disk.
 6. Leave editing mode when finished.
@@ -173,9 +170,11 @@ While editing, Eye of GNOME floating previous/next/rotation controls are hidden 
 | `Ctrl+C` | Copy composed image to the clipboard |
 | `Ctrl+S` / `Ctrl+Shift+S` | Save As |
 | `Ctrl+A` | Select all image area (Crop tool) |
+| `Enter` | Apply crop (Crop tool) |
 | `Delete` | Delete the selected annotation |
 | `Escape` | Cancel popover, unfinished gesture, or selection |
-| Arrow keys | Nudge crop selection or selected annotation |
+| Arrow keys | Nudge crop selection or selected annotation by 1 px |
+| `Shift`+Arrow keys | Nudge by 10 px |
 | `Shift` while drawing | Constrain Line / square Rectangle / circle Ellipse |
 | `Ctrl+Enter` | Confirm inline Text |
 | `Escape` while editing text | Cancel inline Text |
@@ -204,9 +203,9 @@ Default when `XDG_CONFIG_HOME` is unset:
 ~/.config/image-viewer-plugins/editor.ini
 ```
 
-Stored values include the remembered crop rectangle, per-tool styles, Text typography and colors, and recent colors. Obsolete Text `Padding` and `CornerRadius` keys are ignored if present and are no longer written.
+Stored values include the remembered crop rectangle, per-tool styles, Text typography and colors, and recent colors. Unused Text `Padding` and `CornerRadius` keys are ignored if present and are no longer written.
 
-Quit Eye of GNOME and delete `editor.ini` to reset preferences.
+Quit Eye of GNOME and delete `editor.ini` to reset preferences. Preference removal is optional and separate from uninstalling the plugin.
 
 ## Compatibility and limitations
 
@@ -247,8 +246,8 @@ Known limitations:
 EOG_EDITOR_DEBUG=1 eog
 ```
 
-Diagnostics are off unless `EOG_EDITOR_DEBUG` is set to a non-zero value. Output is concise and does not print image contents, clipboard contents, or user file paths.
+Close existing Eye of GNOME windows before starting a diagnostic session. Diagnostics are off unless `EOG_EDITOR_DEBUG` is set to a non-zero value. Output is concise and does not print image contents, clipboard contents, or user file paths.
 
 ## Source layout note
 
-Some modules retain historical `eog-crop-*` filenames for crop-focused geometry, selection memory helpers, export helpers, and overlay rendering. Crop remains a first-class tool; those names are not a separate plugin.
+Some modules retain `eog-crop-*` filenames for crop geometry, selection memory helpers, export helpers, and overlay rendering. Crop remains a first-class tool inside Editor; those names are not a separate plugin.

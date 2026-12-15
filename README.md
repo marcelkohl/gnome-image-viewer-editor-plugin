@@ -1,118 +1,91 @@
 # Image Viewer Plugins
 
-Native plugins for [Eye of GNOME](https://wiki.gnome.org/Apps/EyeOfGnome) (EOG).
+**Editor** is a lightweight image editing and annotation plugin for Eye of GNOME (EOG), bringing essential editing tools directly into the native image viewer.
 
-This repository currently provides **Editor**, a lightweight native image editing and annotation plugin that loads through libpeas.
+Changes stay in memory until you export a copy. The opened original file is never overwritten in place.
 
-## Overview
-
-Editor adds an **Edit Image** control to each Eye of GNOME window. While editing is active, a vertical tool bar provides Select, Crop, Line, Rectangle, Ellipse, Pencil, and Text. Changes stay in memory until you export a copy. The opened original file is never overwritten in place.
-
-## Available plugins
-
-| Plugin | Description |
-| --- | --- |
-| [Editor](editor/README.md) | Integrated crop and annotation tools for Eye of GNOME |
+<p align="center">
+  <a href="docs/Screenshot%20from%202026-12-15%2015-25-58.png">
+    <img src="docs/Screenshot%20from%202026-12-15%2015-25-58.png"
+         width="32%"
+         alt="Editor Text tool with typography and color properties open in Eye of GNOME">
+  </a>
+  <a href="docs/Screenshot%20from%202026-12-15%2015-26-30.png">
+    <img src="docs/Screenshot%20from%202026-12-15%2015-26-30.png"
+         width="32%"
+         alt="Editor Crop tool with an active selection, handles, and pixel rulers">
+  </a>
+  <a href="docs/Screenshot%20from%202026-12-15%2015-27-54.png">
+    <img src="docs/Screenshot%20from%202026-12-15%2015-27-54.png"
+         width="32%"
+         alt="Editor Line tool with stroke width and color palette properties">
+  </a>
+</p>
 
 ## Features
 
-- Select, move, resize, and delete annotations
-- Rectangular Crop with rulers and remembered selection geometry
-- Line, Rectangle, Ellipse, Pencil, and Text tools
+| Tool | Capabilities |
+| --- | --- |
+| **Select** | Select, move, resize, and delete annotations |
+| **Crop** | Pixel-accurate rectangular crop with rulers and remembered selection |
+| **Line** | Editable strokes with width, color, and angle constraints |
+| **Rectangle** | Border and fill, rounded corners, optional square constraint |
+| **Ellipse** | Border and fill, optional circle constraint |
+| **Pencil** | Freehand strokes with width, color, and smoothing |
+| **Text** | Fixed-size boxes with fonts, formatting, outline, and background |
+
+**Shared capabilities**
+
+- Non-destructive editing session (export a copy; keep the original)
+- Editable annotation objects
+- Undo and Redo
 - Shared color palettes, recent colors, custom color dialog, and Eyedropper
-- Undo and Redo across crops and annotations
 - Clipboard composition of the working image
-- PNG and JPEG export with safe suggested filenames
-- Per-user preferences under the XDG config directory
+- PNG and JPEG export
+- Persistent tool preferences
 
-See [editor/README.md](editor/README.md) for detailed usage, shortcuts, architecture, and development notes.
+## Quick installation
 
-## Requirements
+If you have a **compatible prebuilt** Editor package (not the full source tree), installation is a folder copy. No compiler or development headers are required, and ordinary per-user installation does not need administrator privileges.
 
-**Runtime (end users)**
-
-- Ubuntu 24.04+
-- Eye of GNOME 45.3
-- GTK 3 and Libpeas 1.x (already provided by Eye of GNOME)
-
-**Development (building from source)**
-
-- A C compiler (`cc` / GCC)
-- `pkg-config`
-- GTK 3 development headers
-- Libraries already used by Eye of GNOME at runtime (`libpeas`, `libhandy`, `libeog`)
-
-End users who install a prebuilt `libeditor.so` and `editor.plugin` do not need a compiler or development packages.
-
-## Installation
-
-Editor installs as two files in the per-user Eye of GNOME plugin directory:
+The package contains:
 
 ```text
-~/.local/share/eog/plugins/editor/
+editor/
     editor.plugin
     libeditor.so
 ```
 
-If `XDG_DATA_HOME` is set, use `$XDG_DATA_HOME/eog/plugins/editor/` instead.
-
-### From a release package
-
-When a release archive is available, extract the `editor/` folder that contains `editor.plugin` and `libeditor.so`, then copy that folder into the plugin directory above. Enable **Editor** under Preferences → Plugins.
-
-Prebuilt releases are optional. This documentation does not assume that public binaries have already been published.
-
-### From this repository
-
-```shell
-make
-make install
-```
-
-Quit Eye of GNOME before installing or uninstalling if it is already open. Then start Eye of GNOME and enable **Editor** in Preferences → Plugins.
-
-To remove the per-user copy:
-
-```shell
-make uninstall
-```
-
-Or delete `~/.local/share/eog/plugins/editor` (or the equivalent under `XDG_DATA_HOME`).
-
-## Building from source
-
-From the repository root:
-
-```shell
-make              # build dist/editor/
-make help         # list targets
-make test         # automated tests (does not launch Eye of GNOME)
-make check        # tests plus release library verification
-make clean        # remove editor/build and dist/editor
-```
-
-The same targets work inside `editor/`. Development-only targets such as `debug`, `sanitize`, and optional GTK tests are documented in [editor/README.md](editor/README.md).
-
-After a successful build, the runtime distribution is:
+Install it as:
 
 ```text
-dist/editor/
-    editor.plugin
-    libeditor.so
+~/.local/share/eog/plugins/editor/editor.plugin
+~/.local/share/eog/plugins/editor/libeditor.so
 ```
+
+**Steps**
+
+1. Obtain a compatible prebuilt Editor archive for your system.
+2. Extract the archive and confirm the `editor` folder contains both files above.
+3. Close Eye of GNOME.
+4. Copy the complete `editor` directory into `~/.local/share/eog/plugins/`.
+5. Start Eye of GNOME → **Preferences** → **Plugins** → enable **Editor**.
+6. Open an image and click **Edit Image**.
+
+A source-code download is not the same as a prebuilt plugin archive. Prebuilt packages are optional and may not be published yet.
+
+**Full instructions:** [INSTALL.md](INSTALL.md)
 
 ## Usage
 
 1. Open an image in Eye of GNOME.
 2. Click **Edit Image** in the header bar.
-3. Choose a tool from the left tool bar (or use its shortcut).
-4. Edit the image.
-5. Use **Save As** to export a PNG or JPEG copy.
-6. Leave editing mode when finished.
+3. Choose a tool from the left toolbar (or use its shortcut). Select is active when editing starts.
+4. Click an already active drawing tool again to open its properties where applicable.
+5. Edit the image.
+6. Use **Save As** to export a PNG or JPEG copy when you want a file on disk.
 
 Crop-only exports are suggested as `<name>-crop.png`. Exports that include annotations are suggested as `<name>-edited.png`.
-
-Preferences are stored in `$XDG_CONFIG_HOME/image-viewer-plugins/editor.ini`, or `~/.config/image-viewer-plugins/editor.ini` when `XDG_CONFIG_HOME` is unset.
 
 ## Keyboard shortcuts
 
@@ -126,52 +99,54 @@ Preferences are stored in `$XDG_CONFIG_HOME/image-viewer-plugins/editor.ini`, or
 | `P` | Pencil |
 | `T` | Text |
 | `Ctrl+Z` | Undo |
-| `Ctrl+Shift+Z` or `Ctrl+Y` | Redo |
+| `Ctrl+Shift+Z` / `Ctrl+Y` | Redo |
 | `Ctrl+C` | Copy composed image to the clipboard |
 | `Ctrl+S` / `Ctrl+Shift+S` | Save As |
 | `Ctrl+A` | Select all (Crop tool) |
+| `Enter` | Apply crop (Crop tool) |
 | `Delete` | Delete the selected annotation |
 | `Escape` | Cancel popover, unfinished gesture, or selection |
-| Arrow keys | Nudge the crop selection or selected annotation |
-| `Shift` (while drawing) | Constrain Line angle, square Rectangle, or circle Ellipse |
-| `Ctrl+Enter` | Confirm inline Text editing |
-| `Escape` (while editing text) | Cancel inline Text editing |
+| Arrow keys | Nudge selection or annotation by 1 px |
+| `Shift`+Arrow keys | Nudge by 10 px |
+| `Shift` while drawing | Constrain Line / square / circle |
 
-While the Text inline editor has focus, ordinary letter keys insert text and do not switch tools.
+**While editing text inline:** `Ctrl+Enter` confirms, `Escape` cancels. Letter keys insert text and do not switch tools.
 
-## Uninstallation
-
-1. Disable **Editor** in Preferences → Plugins.
-2. Quit Eye of GNOME.
-3. Run `make uninstall`, or remove the `editor` plugin directory manually.
+More detail: [editor/README.md](editor/README.md#keyboard-shortcuts)
 
 ## Compatibility
 
 Verified development target:
 
-- Ubuntu 24.04 LTS
-- amd64
+- Ubuntu 24.04 LTS (amd64 / x86_64)
 - Eye of GNOME 45.3
 - GTK 3
 - Libpeas 1.x
 
-Support for other distributions, architectures, packaging formats (Snap, Flatpak), or image viewers is not claimed without verification.
+Editor targets Eye of GNOME only. Other viewers (for example Loupe) do not load this plugin. Snap, Flatpak, and other platforms are not claimed without verification.
 
-**Known limitations**
+**Limitations**
 
-- Export writes PNG or JPEG copies and does not preserve source metadata.
+- Export writes PNG or JPEG and does not preserve source metadata.
 - The opened original file is never replaced in place.
-- Some host window actions are temporarily redirected while editing; uncommon save entry points that do not use the standard window actions may not be intercepted.
-- Remote images without a local identity cannot be rejected as overwrite targets in the same way as local files.
 
-## Development
+## Building from source
 
-Source, tests, and Editor-specific documentation live in [`editor/`](editor/README.md). Generated build products stay under `editor/build/` and `dist/editor/`.
+Developers can compile Editor from this repository:
 
 ```shell
-make -C editor check
-make -C editor sanitize-test
-EOG_EDITOR_RUN_GTK_TESTS=1 make -C editor test-gtk
+make
+make check
 ```
 
-Set `EOG_EDITOR_DEBUG=1` when launching Eye of GNOME to enable concise runtime diagnostics.
+The release output is `dist/editor/` (`editor.plugin` and `libeditor.so`).
+
+Full build, test, debug, and architecture notes: [editor/README.md](editor/README.md)
+
+## Documentation
+
+| Document | Audience |
+| --- | --- |
+| [INSTALL.md](INSTALL.md) | End-user installation, update, uninstall, troubleshooting |
+| [editor/README.md](editor/README.md) | Tools, development, testing, architecture |
+| [dist/README.md](dist/README.md) | Generated distribution layout |
