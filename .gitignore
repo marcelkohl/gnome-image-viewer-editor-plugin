@@ -10,7 +10,6 @@
 *.lo
 *.la
 *.a
-*.so
 *.so.*
 *.dylib
 *.dll
