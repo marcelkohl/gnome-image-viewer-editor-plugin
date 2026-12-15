@@ -28,7 +28,6 @@
 # Project build and distribution output
 # ---------------------------------------------------------------------------
 /build/
-/dist/editor/
 /editor/build/
 
 # Do not ignore dist/README.md or other authored files under dist/.
